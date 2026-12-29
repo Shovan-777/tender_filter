@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Tender Dashboard</title>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🇳🇵 Nepal Tender Dashboard</h1>
+        <p>Explore government procurement opportunities across Nepal.</p>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <h2 id="totalCount">-</h2>
+            <p>Total matching tenders</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="loadedCount">0</h2>
+            <p>Currently displayed</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="pageNumber">1</h2>
+            <p>Current page</p>
+        </div>
+    </section>
+
+    <section class="filters">
+
+        <div class="filter-grid">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search title, reference, office..."
+            >
+
+            <select id="category">
+                <option value="">All Categories</option>
+                <option value="WORKS">Works</option>
+                <option value="GOODS">Goods</option>
+                <option value="SERVICE">Services</option>
+            </select>
+
+            <select id="district">
+                <option value="">All Districts</option>
+            </select>
+
+            <select id="status">
+                <option value="ALL">All Deadlines</option>
+                <option value="OPEN">Open Tenders</option>
+                <option value="EXPIRED">Expired Tenders</option>
+            </select>
+
+            <select id="projectType">
+                <option value="">All Project Types</option>
+                <option value="NEW">New</option>
+                <option value="REBID">Rebid</option>
+            </select>
+
+            <select id="ordering">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+            </select>
+
+        </div>
+
+        <div class="filter-actions">
+            <button class="primary" id="applyFilters">
+                Apply Filters
+            </button>
+
+            <button class="secondary" id="resetFilters">
+                Reset
+            </button>
+        </div>
+
+    </section>
+
+    <div class="results-header">
+        <h2>Available Tenders</h2>
+        <span id="resultInfo">Loading...</span>
+    </div>
+
+    <div id="message">Loading tenders...</div>
+
+    <section id="tenderList"></section>
+
+    <div class="pagination">
+        <button class="secondary" id="previousBtn" disabled>
+            Previous
+        </button>
+
+        <span id="pageInfo">Page 1</span>
+
+        <button class="primary" id="nextBtn" disabled>
+            Next
+        </button>
+    </div>
+
+</div>
+
+
+
+</body>
+</html>
