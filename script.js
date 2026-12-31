@@ -1,7 +1,9 @@
 
     // API endpoints
 
-    const API = "https://bolpatra.gov.np/api/v1";
+    const TENDER_API = "http://localhost:3000/api/tenders";
+    const DISTRICT_API = "http://localhost:3000/api/districts";
+
 
     // Application state
 
@@ -9,6 +11,7 @@
     let nextPage = null;
     let previousPage = null;
     let currentTenders = [];
+
 
     // HTML elements
 
@@ -43,9 +46,7 @@
 
         try {
 
-            const data = await fetchAPI(
-                `${API}/federal/districts`
-            );
+            const data = await fetchAPI(DISTRICT_API);
 
             const districts = data.results;
 
@@ -108,7 +109,7 @@
             }
 
             const data = await fetchAPI(
-                `${API}/tenders?${params.toString()}`
+                `${TENDER_API}?${params.toString()}`
             );
 
             currentTenders = data.results;
