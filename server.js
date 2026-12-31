@@ -28,13 +28,14 @@ app.get("/api/districts", async (req, res) => {
 });
 
 // Get goods tenders
+
 app.get("/api/tenders", async (req, res) => {
     try {
         const params = new URLSearchParams({
-            category: "GOODS",
-            ordering: "newest",
-            page: "1",
-            status: "ALL"
+            category: req.query.category || "GOODS",
+            ordering: req.query.ordering || "newest",
+            page: req.query.page || "1",
+            status: req.query.status || "ALL"
         });
 
         if (req.query.district) {
@@ -45,15 +46,25 @@ app.get("/api/tenders", async (req, res) => {
             `${TENDER_API}?${params.toString()}`
         );
 
+        if (!response.ok) {
+            return res.status(response.status).json({
+                error: "Bolpatra API request failed"
+            });
+        }
+
         const data = await response.json();
 
         res.json(data);
+
     } catch (error) {
+        console.error("Tender API error:", error);
+
         res.status(500).json({
             error: "Failed to fetch tenders"
         });
     }
 });
+
 
 app.listen(3000, () => {
     console.log("Server running at http://localhost:3000");
